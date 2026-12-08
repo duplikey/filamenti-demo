@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filamenti · le notizie di AI del 6 dicembre 2026</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1d1d1b;
+    --muted: #77756f;
+    --line: #e7e4dc;
+    --accent: #c2410c;
+    --thread-bg: #f3efe6;
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614;
+    --text: #ecebe6;
+    --muted: #9a978f;
+    --line: #2c2b28;
+    --accent: #fb923c;
+    --thread-bg: #201f1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614;
+      --text: #ecebe6;
+      --muted: #9a978f;
+      --line: #2c2b28;
+      --accent: #fb923c;
+      --thread-bg: #201f1c;
+    }
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
+
+  .filters { display: flex; gap: 8px; margin-bottom: 20px; }
+  .filters button {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filters button:hover { color: var(--text); }
+  .filters button.on { border-color: var(--accent); color: var(--accent); }
+  ol > li.hidden { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 96px; }
+
+  header { margin-bottom: 48px; }
+  .logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    margin: 0;
+  }
+  .logo span { color: var(--accent); }
+  .tagline { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+
+  .day {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .day h2 { font-size: 15px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  .day nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 16px; }
+  .day nav a:hover { color: var(--accent); }
+
+  ol { list-style: none; padding: 0; margin: 0; counter-reset: n; }
+  li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li::before {
+    content: attr(data-n);
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .title { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0; }
+  .title a { color: var(--text); text-decoration: none; }
+  .title a:hover { color: var(--accent); }
+  .flag { font-size: 15px; margin-right: 6px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+  details.thread ul li + li { border-top: 1px solid var(--line); }
+  details.thread ul li { padding: 8px 0 !important; }
+  details.thread ul a { color: var(--text); text-decoration: none; }
+  details.thread ul a:hover { color: var(--accent); }
+  details.thread .flag { font-size: 13px; }
+  details.thread .rel-meta { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .why { margin: 0; font-size: 15px; }
+
+  details.thread {
+    margin-top: 12px;
+    background: var(--thread-bg);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  details.thread summary { cursor: pointer; list-style: none; color: var(--accent); font-weight: 500; }
+  details.thread summary::-webkit-details-marker { display: none; }
+  details.thread summary::before { content: "↳ "; }
+  details.thread ul { list-style: none; margin: 10px 0 4px; padding: 0; }
+  details.thread ul li {
+    display: block;
+    padding: 4px 0;
+    border: 0;
+    grid-template-columns: none;
+  }
+  details.thread ul li::before { content: none; }
+  details.thread .d { color: var(--muted); display: inline-block; width: 56px; font-variant-numeric: tabular-nums; }
+  details.thread .more { color: var(--muted); font-style: italic; }
+
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+
+
+  .keep { margin-top: 56px; }
+  .keep h3 { font-family: Georgia, serif; font-weight: normal; font-size: 24px; margin: 0; }
+  .keep .sub { color: var(--muted); margin: 4px 0 20px; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card .ico { font-size: 22px; }
+  .card h4 { margin: 0; font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .card button, .card input {
+    font: inherit;
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .card button {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .card button:hover { border-color: var(--accent); color: var(--accent); }
+  .card.main { border-color: var(--accent); background: var(--thread-bg); }
+  .card.main input {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .card.main button { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card.main button:hover { opacity: 0.9; color: #fff; }
+  .card.hidden { display: none; }
+  .freq { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+  .card.main .freq button {
+    flex: 1;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    padding: 5px 2px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .card.main .freq button.on { background: var(--accent); color: #fff; }
+  .card.main .freq button:not(.on):hover { color: var(--accent); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1 class="logo">Filamenti<span>.</span></h1>
+      <p class="tagline">10 notizie AI che devi conoscere. Senza il rumore di fondo.</p>
+    </div>
+    <button class="theme-toggle" id="theme" title="Cambia tema">🌙</button>
+  </header>
+
+  <div class="day">
+    <h2>Sabato 6 dicembre</h2>
+    <nav><a href="demo-5dic.html">← 5 dic</a><a href="demo-7dic.html">7 dic →</a></nav>
+  </div>
+
+  <div class="filters">
+    <button class="on" data-f="all">Tutte</button>
+    <button data-f="it">🇮🇹 Italiano</button>
+    <button data-f="en">🇬🇧 Inglese</button>
+  </div>
+
+  <ol>
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/">YouTube esclude le tracce musicali 100% AI dai pagamenti degli abbonamenti</a></p>
+      <p class="meta">techcrunch.com · 5 dic</p>
+      <p class="why">Le tracce create interamente dall'AI non riceveranno una quota dei pagamenti da abbonamento: una svolta che ridisegna le regole per chi produce musica con strumenti generativi.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">OpenAI e Anthropic sull'allarme crittografia: "nessuna minaccia immediata"</a></p>
+      <p class="meta">techcrunch.com · 5 dic</p>
+      <p class="why">Dopo l'allarme di NSA e big tech sui rischi dell'AI per la crittografia, le due aziende al centro della vicenda smorzano i toni: i sistemi di cifratura in uso oggi non sono a rischio immediato.</p>
+      <details class="thread">
+        <summary>L'AI e la crittografia</summary>
+        <ul>
+          <li><span class="flag">🇬🇧</span><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/">NSA, Anthropic, Apple e OpenAI: allarme urgente sulla crittografia, 6 passi per il Q-Day</a><span class="rel-meta">arstechnica.com · 4 dic</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped">L'AI di Anthropic quasi viola la crittografia RSA, poi la ricerca chiarisce: a rischio il post-quantum</a><span class="rel-meta">theverge.com · 2 dic</span></li>
+        </ul>
+      </details>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips/">Pebble lancia un anello da 75 dollari che porta gli agenti AI al dito</a></p>
+      <p class="meta">techcrunch.com · 5 dic</p>
+      <p class="why">Un wearable economico con agenti AI integrati: l'hardware AI prova forme diverse da occhiali e smartphone, e a prezzi da accessorio.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party">Uno spazio d'arte di Brooklyn travolto dalle polemiche per la festa di Natale di Palantir</a></p>
+      <p class="meta">theverge.com · 5 dic</p>
+      <p class="why">La tensione tra comunità creativa e aziende di AI per la difesa arriva fino a chi affitta una sala.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/">California: dal 2027 i clienti potranno pretendere un operatore umano al posto del chatbot</a></p>
+      <p class="meta">arstechnica.com · 5 dic</p>
+      <p class="why">Le aziende non potranno più nascondersi dietro i chatbot: chi usa l'AI per l'assistenza clienti dovrà prevedere sempre un'alternativa umana.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/">La startup dei robot soldato implode: cofondatore licenziato, stipendi non pagati</a></p>
+      <p class="meta">arstechnica.com · 5 dic</p>
+      <p class="why">Il boom dell'AI per la difesa ha prodotto startup sovrafinanziate che promettono troppo. Qui il conto lo pagano i dipendenti.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇮🇹</span><a href="https://ainews.it/la-rete-neurale-che-insegna-allocchio-bionico-a-comunicare-con-il-cervello/">La rete neurale che insegna all'occhio bionico a comunicare con il cervello</a></p>
+      <p class="meta">ainews.it · 6 dic</p>
+      <p class="why">Un sistema AI traduce i segnali visivi in impulsi neurali per chi ha perso la vista: il confine tra AI e corpo umano si sposta ancora.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/">Jensen Huang "non ricorda": il CEO di Nvidia si difende al Senato mentre la crisi si allarga</a></p>
+      <p class="meta">techcrunch.com · 5 dic</p>
+      <p class="why">Dopo il documento alla SEC che punta il dito sul vertice di Nvidia, Huang sceglie la linea del "non ricordo". La vicenda su chip, Cina e false testimonianze entra in una fase nuova.</p>
+      <details class="thread">
+        <summary>Il caso Jensen Huang</summary>
+        <ul>
+          <li><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/">Nvidia si autoincrimina: il filing SEC punta il dito sul vertice</a><span class="rel-meta">techcrunch.com · 4 dic</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/">Al Senato Warren chiede l'incriminazione per falsa testimonianza</a><span class="rel-meta">techcrunch.com · 3 dic</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">Huang ammette la deviazione di chip verso la Cina</a><span class="rel-meta">techcrunch.com · 2 dic</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/">Trump chiama il board in diretta: Huang è di nuovo CEO</a><span class="rel-meta">techcrunch.com · 23 nov</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://techcrunch.com/2026/11/12/jensen-huang-is-out-at-nvidia-who-is-colette-kress-his-interim-replacement/">Huang lascia Nvidia, Colette Kress CEO ad interim</a><span class="rel-meta">techcrunch.com · 12 nov</span></li>
+          <li><span class="flag">🇬🇧</span><a href="https://www.theverge.com/tech/1029338/nvidia-ceo-jensen-huang-china-spy">La Cina ha reclutato un'executive AI per spiare Jensen Huang</a><span class="rel-meta">theverge.com · 7 nov</span></li>
+        </ul>
+      </details>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/">TikTok spinge i teenager verso looksmaxxing e autolesionismo: lo studio con account finti</a></p>
+      <p class="meta">arstechnica.com · 5 dic</p>
+      <p class="why">Nuove prove di come l'algoritmo amplifichi contenuti dannosi per gli adolescenti, mentre cresce la pressione sulle piattaforme.</p>
+    </div></li>
+
+    <li><div>
+      <p class="title"><span class="flag">🇬🇧</span><a href="https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/">Il Pentagono: la Cina ha testato un tipo di arma spaziale mai visto prima</a></p>
+      <p class="meta">arstechnica.com · 5 dic</p>
+      <p class="why">La corsa allo spazio militare accelera in un clima già teso su chip AI e controllo delle infrastrutture digitali.</p>
+    </div></li>
+  </ol>
+
+  <section class="keep" id="tienici">
+    <h3>Tienici a portata di mano</h3>
+    <p class="sub">Scegli come vuoi ritrovarci.</p>
+    <div class="cards">
+      <div class="card" data-k="home">
+        <span class="ico">🏠</span>
+        <h4>Fai di questo sito la tua homepage</h4>
+        <p>Le 10 notizie ogni volta che apri il browser.</p>
+        <button>Mostrami come</button>
+      </div>
+      <div class="card" data-k="app">
+        <span class="ico">📱</span>
+        <h4>Salvami come app sul tuo smartphone</h4>
+        <p>Un'icona sul telefono, si apre come un'app.</p>
+        <button>Installa</button>
+      </div>
+      <div class="card main" data-k="mail">
+        <span class="ico">✉️</span>
+        <h4>Ricevi le news via email</h4>
+        <div class="freq">
+          <button class="on" data-t="Le 10 notizie in casella ogni mattina alle 8.">Giorno</button>
+          <button data-t="Le notizie più importanti della settimana, ogni lunedì.">Settimana</button>
+          <button data-t="Il riassunto del mese, il primo di ogni mese.">Mese</button>
+        </div>
+        <p id="freq-text">Le 10 notizie in casella ogni mattina alle 8.</p>
+        <input type="email" placeholder="La tua email">
+        <button>Iscriviti</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Fatto con ❤️ da Raffaele Gaito e Claude.</footer>
+
+</div>
+<script>
+  // numero originale di ogni notizia e lingua ricavata dalla bandierina
+  document.querySelectorAll("ol > li").forEach((li, i) => {
+    li.dataset.n = i + 1;
+    li.dataset.lang = li.querySelector(".flag").textContent.includes("🇮🇹") ? "it" : "en";
+  });
+
+  // filtro per lingua
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filters button").forEach(b => b.classList.toggle("on", b === btn));
+      const f = btn.dataset.f;
+      document.querySelectorAll("ol > li").forEach(li => {
+        li.classList.toggle("hidden", f !== "all" && li.dataset.lang !== f);
+      });
+    });
+  });
+
+  // tema chiaro e scuro, parte da quello del sistema
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme");
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const paint = () => { toggle.textContent = isDark() ? "☀️" : "🌙"; };
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    paint();
+  });
+  paint();
+
+  // ordine dei riquadri in base al dispositivo: sul telefono via la homepage e prima l'app
+  const mobile = matchMedia("(max-width: 640px), (pointer: coarse)").matches;
+  const cards = document.querySelector(".cards");
+  const card = k => cards.querySelector(`[data-k="${k}"]`);
+  if (mobile) {
+    card("home").classList.add("hidden");
+    cards.prepend(card("app"));
+  } else {
+    cards.append(card("app"));
+  }
+
+  // frequenza dell'email
+  document.querySelectorAll(".freq button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".freq button").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("freq-text").textContent = b.dataset.t;
+  }));
+</script>
+</body>
+</html>
